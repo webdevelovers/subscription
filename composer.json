@@ -1,0 +1,59 @@
+{
+  "name": "webdevelovers/subscription",
+  "description": "A PHP library for defining subscriptions, as recurring payments",
+  "type": "library",
+  "license": "MIT",
+  "minimum-stability": "dev",
+  "prefer-stable": true,
+  "authors": [
+    {
+      "name": "Simone Bernini",
+      "email": "simone@webdevelovers.org"
+    }
+  ],
+  "keywords": [
+    "payment",
+    "recurring",
+    "subscription",
+    "schema.org"
+  ],
+  "require": {
+    "php": ">=8.4.0",
+    "moneyphp/money": "^4.8",
+    "webdevelovers/schedule": "^0.8.0"
+  },
+  "require-dev": {
+    "phpunit/phpunit": "^12",
+    "solido/php-coding-standards": "dev-master",
+    "symfony/yaml": "^5.0||^6.0||7.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "WebDevelovers\\Subscription\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "WebDevelovers\\Subscription\\Tests\\": "tests/"
+    }
+  },
+  "scripts": {
+    "phpstan": "phpstan analyse src/ -c phpstan.neon --level=8 --no-progress -vvv --memory-limit=2048M",
+    "cscheck": "vendor/bin/phpcs --standard=Solido src/",
+    "csfix": "vendor/bin/phpcbf --standard=Solido src/"
+  },
+  "config": {
+    "sort-packages": true,
+    "allow-plugins": {
+      "composer/package-versions-deprecated": true,
+      "dealerdirect/phpcodesniffer-composer-installer": true,
+      "phpstan/extension-installer": true
+    }
+  },
+  "repositories": [
+    {
+      "type": "vcs",
+      "url":  "https://github.com/webdevelovers/schedule.git"
+    }
+  ]
+}
